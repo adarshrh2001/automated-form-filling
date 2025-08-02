@@ -1,0 +1,70 @@
+version: "2.0"
+
+rules:
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+- rule: say greet
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+- rule: Activate form
+  steps:
+    - intent: seek_scheme
+    - action : Form_Info
+    - active_loop: Form_Info
+- rule : unhappy form path
+  condition:
+    - active_loop: Form_Info
+  steps:
+    - intent: bot_challenge
+    - action: utter_iamabot
+    - action : Form_Info
+    - active_loop: Form_Info
+- rule : unhappy form path2
+  condition:
+    - active_loop: Form_Info
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+    - action: deactivate_loop
+    - active_loop: null
+    - action: action_restart
+- rule : fill form
+  steps:
+    - intent: fill_form
+    - action: Fill_Form
+    - action: action_restart
+- rule : submit form without fill
+  condition:
+    - active_loop: Form_Info
+  steps:
+    - action : Form_Info
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot : null
+    - action: utter_submit
+    - action: utter_ask_form_fill
+    - intent: deny
+    - action: action_restart
+- rule : submit form with fill
+  condition:
+    - active_loop: Form_Info
+  steps:
+    - action : Form_Info
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot : null
+    - action: utter_submit
+    - action: utter_ask_form_fill
+    - intent: fill_form
+    - action: Fill_Form
+    - action: action_restart

@@ -1,0 +1,205 @@
+#### This file contains tests to evaluate that your bot behaves as expected.
+#### If you want to learn more, please see the docs: https://rasa.com/docs/rasa/testing-your-assistant
+
+stories:
+- story: happy path 1
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ನಾನು ತುಂಬಾ ಒಳ್ಳೆಯವನಾಗಿದ್ದೇನೆ
+    intent: mood_great
+  - action: utter_happy
+
+- story: happy path 2
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ತುಂಬಾ ಒಳ್ಳೆಯದು
+    intent: mood_great
+  - action: utter_happy
+  - user: |
+      ವಂದನೆಗಳು
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: sad path 1
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ನನಗೆ ತುಂಬಾ ಚೆನ್ನಾಗಿಲ್ಲ
+    intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - user: |
+      ಹೌದು
+    intent: affirm
+  - action: utter_happy
+
+- story: sad path 2
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ನನಗೆ ತುಂಬಾ ಚೆನ್ನಾಗಿಲ್ಲ
+    intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - user: |
+      ಇಲ್ಲ
+    intent: deny
+  - action: utter_goodbye
+
+- story: sad path 3
+  steps:
+  - user: |
+      ನಮಸ್ತೆ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ಬಹಳ ಭಯಾನಕ
+    intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - user: |
+      ಇಲ್ಲ
+    intent: deny
+  - action: utter_goodbye
+
+- story: say goodbye
+  steps:
+  - user: |
+      ಬೈ ಬೈ!
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: bot challenge
+  steps:
+  - user: |
+      ನೀವು ಬೋಟ್ ಆಗಿದ್ದೀರಾ?
+    intent: bot_challenge
+  - action: utter_iamabot
+- story: User interrupts the form and doesn't want to continue
+  steps:
+  - user: |
+      ನನಗೆ ಅನ್ವಯವಾಗುವ ಯೋಜನೆಗಳನ್ನು ನಾನು ತಿಳಿಯಬಹುದೇ?
+    intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - user: |
+      ಮುಂದುವರೆಯಲು ಬಯಸುವುದಿಲ್ಲ
+    intent: stop
+  - action: utter_ask_continue
+  - user: |
+      ಹೌದು
+    intent: agree
+  - action: deactivate_loop
+  - active_loop: null
+- story: interactive_story_1
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ
+    intent: reply_greet
+  - action: utter_help
+  - user: |
+      ನನಗೆ ಅನ್ವಯವಾಗುವ ಯೋಜನೆಗಳನ್ನು ನಾನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ
+    intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - user: |
+      ನನ್ನ ಹೆಸರು [ಆದರ್ಶ]{"entity":"name"}
+    intent: en_name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - user: |
+      [34]{"entity":"age"}
+    intent: en_age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - user: |
+      ನಾನು [ಪುರುಷ]{"entity":"gender"}
+    intent: en_gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - user: |
+      ನಾನು [ರೈತ]{"entity":"occupation"}
+    intent: en_occupation
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - requested_slot: caste
+  - user: |
+      ನನ್ನ ವರ್ಗ [ಸಾಮಾನ್ಯ ವರ್ಗ]{"entity":"caste"}
+    intent: en_caste
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - user: |
+       ನಾನು ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆಗಾಗಿ ಅರ್ಜಿಯನ್ನು ಭರ್ತಿ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+- story: interactive_story_2
+  steps:
+  - user: |
+      ನಮಸ್ಕಾರ
+    intent: greet
+  - action: utter_greet
+  - user: |
+      ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ
+    intent: reply_greet
+  - action: utter_help
+  - user: |
+      ನನಗೆ ಅನ್ವಯವಾಗುವ ಯೋಜನೆಗಳನ್ನು ನಾನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ
+    intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - user: |
+      ಮುಂದುವರೆಯಲು ಬಯಸುವುದಿಲ್ಲ
+    intent: stop
+  - action: utter_ask_continue
+  - user: |
+      ಖಚಿತವಾಗಿ
+    intent: agree
+  - action: deactivate_loop
+  - action: action_restart
+

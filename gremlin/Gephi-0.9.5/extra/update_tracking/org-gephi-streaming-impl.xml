@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<module codename="org.gephi.streaming.impl">
+    <module_version install_time="1653573022613" last="true" origin="Gephi Thirdparties Plugins" specification_version="1.0.3">
+        <file crc="2014122540" name="config/Modules/org-gephi-streaming-impl.xml"/>
+        <file crc="2749694716" name="modules/org-gephi-streaming-impl.jar"/>
+    </module_version>
+</module>

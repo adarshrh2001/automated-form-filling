@@ -1,0 +1,164 @@
+
+<html>
+<head>
+    <title>Rasa Chatbot</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='index1.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="image">
+        <img src="..\static\chatbotlogo.jpg">
+    </div>
+
+    <div id="Chatbot">
+<!--      <h2 style="text-align:center;color:white;font-family:'Fjalla One', sans-serif;position:fixed;top:0%;left:43%;">BOO BOO THE MOODBOT</h2>-->
+      <ul class="circles">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+      </ul>
+
+        <button id="submit"type = "submit" value = "Start Speaking" onclick = "recognition.start()"><i class="fa fa-microphone fa-3x" aria-hidden="true" ></i></button>
+        <div id="instruction">ಶುಭಾಶಯಗಳು! </div>
+      <div id="lines">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+    </div>
+       <div>
+                  <script>
+        function generatePdf(){
+
+            alert("Button is pressed");
+
+            var req = new XMLHttpRequest();
+
+            req.open("POST", "/download", true);
+            req.responseType = "blob";
+            req.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            req.onreadystatechange = function(){
+            if (this.readyState == 4 && this.status == 200){
+                var blob = new Blob([this.response], {type: "application/pdf"});
+                var url = window.URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                document.body.appendChild(link);
+                link.style = "display: none";
+                link.href = url;
+                link.download = "report.pdf";
+                link.click();
+
+                setTimeout(() => {
+                window.URL.revokeObjectURL(url);
+                link.remove(); } , 100);
+            }
+            };
+
+            req.send();
+        }
+    </script>
+    <button id="pdf_button" onclick="generatePdf()"> PDF </button>
+    </div>
+ <script type="text/javascript" >
+
+    var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
+    var recognition = new SpeechRecognition();
+    recognition.lang="kn-IN";
+    let isfilling=false;
+    recognition.onstart = function() {
+
+    document.getElementById("instruction").style.opacity="0";
+    document.getElementById("lines").style.opacity="1";}
+
+    recognition.onspeechend = function() {
+    // when user is done speaking
+    document.getElementById("instruction").style.opacity="1";
+    document.getElementById("lines").style.opacity="0";
+
+
+    recognition.stop();}
+
+    var Content = '';
+    recognition.onresult = function(event) {
+
+var current = event.resultIndex;
+
+var transcript = event.results[current][0].transcript;
+
+  document.getElementById("instruction").innerHTML="";
+  Content += transcript;
+  var div = document.createElement('div');
+  document.getElementById("Chatbot").appendChild(div);
+  div.className="mesg";
+  div.innerHTML=transcript;
+  div.style.textAlign="left";
+  /*var image = document.createElement("img");
+  document.getElementsByClassName("mesg")[0].appendChild(image);
+  image.className="profile";
+  image.src="/static/images/person.png";*/
+
+
+  var xml = new XMLHttpRequest();
+  xml.open("POST","{{url_for('extract')}}",true);
+  xml.setRequestHeader=("Content-type","application/x-www-form-urlencoded");
+
+  xml.onload = function(){
+  var dataReply = this.responseText;/*JSON.parse()*/
+
+  var div = document.createElement('div');
+  document.getElementById("Chatbot").appendChild(div);
+  div.className="reply";
+  div.innerHTML=dataReply;
+  div.style.textAlign="right";
+  /*var image1 = document.createElement("img");
+  document.getElementsByClassName("reply")[0].appendChild(image1);
+  image1.className="profile1";
+  image1.src="/static/images/person1.png";*/
+
+  var msg = new SpeechSynthesisUtterance();
+  var voices = window.speechSynthesis.getVoices();
+  msg.voice = voices[0];
+  msg.volume = 1;
+  msg.rate = 0.5;
+  msg.pitch = 0.8;
+  msg.text = dataReply;
+  console.log(msg.text);
+  msg.lang = 'kn-IN';
+
+  /*speechSynthesis.speak(msg);*/ /*I am already playing in flask */
+
+
+      };
+  dataSend= JSON.stringify(transcript);
+  xml.send(dataSend);
+
+
+    }
+
+
+
+ </script>
+
+</body>
+
+
+
+</html>

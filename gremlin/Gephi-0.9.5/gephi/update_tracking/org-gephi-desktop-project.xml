@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.desktop.project">
+    <module_version install_time="1651526566168" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="608156818" name="config/Modules/org-gephi-desktop-project.xml"/>
+        <file crc="3031821435" name="modules/org-gephi-desktop-project.jar"/>
+    </module_version>
+</module>

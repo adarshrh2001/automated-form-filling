@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.batik.wrapper">
+    <module_version install_time="1651526565586" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="2883348014" name="config/Modules/org-gephi-batik-wrapper.xml"/>
+        <file crc="1629825203" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-anim.jar"/>
+        <file crc="1971098077" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-awt-util.jar"/>
+        <file crc="3573338053" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-bridge.jar"/>
+        <file crc="246628674" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-constants.jar"/>
+        <file crc="919426328" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-css.jar"/>
+        <file crc="139263416" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-dom.jar"/>
+        <file crc="2370999284" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-ext.jar"/>
+        <file crc="1630802165" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-gvt.jar"/>
+        <file crc="3259433212" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-i18n.jar"/>
+        <file crc="2001137234" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-parser.jar"/>
+        <file crc="1981620855" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-script.jar"/>
+        <file crc="2976960052" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-shared-resources.jar"/>
+        <file crc="2500695356" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-svg-dom.jar"/>
+        <file crc="54037181" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-svggen.jar"/>
+        <file crc="803486521" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-transcoder.jar"/>
+        <file crc="562397695" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-util.jar"/>
+        <file crc="1895364530" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/batik-xml.jar"/>
+        <file crc="1824859418" name="modules/ext/org.gephi.batik-wrapper/org-apache-xmlgraphics/xmlgraphics-commons.jar"/>
+        <file crc="2268634152" name="modules/ext/org.gephi.batik-wrapper/xml-apis/xml-apis-ext.jar"/>
+        <file crc="1131722475" name="modules/org-gephi-batik-wrapper.jar"/>
+    </module_version>
+</module>

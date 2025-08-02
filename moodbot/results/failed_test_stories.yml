@@ -1,0 +1,112 @@
+version: "2.0"
+stories:
+- story: interactive_story_2 (.\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - intent: stop
+  - action: utter_ask_continue
+  - intent: agree
+  - action: deactivate_loop
+  - action: action_restart  # predicted: action_listen
+- story: happy path 1 (.\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_happy  # predicted: utter_cheer_up
+- story: happy path 2 (.\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_happy  # predicted: utter_cheer_up
+  - intent: goodbye
+  - action: utter_goodbye
+- story: sad path 1 (.\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: affirm  # predicted: agree: ಹೌದು
+  - action: utter_happy
+- story: interactive_story_1 (.\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - intent: en_name
+    entities:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - action: action_listen  # predicted: utter_ask_continue
+  - intent: en_age
+    entities:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - action: action_listen  # predicted: utter_ask_continue
+  - intent: en_gender
+    entities:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - action: action_listen  # predicted: utter_help
+  - intent: en_occupation  # predicted: en_caste: ನಾನು ರೈತ
+    entities: []
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - requested_slot: caste
+  - action: action_listen  # predicted: action_restart
+  - intent: en_caste
+    entities: []
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit  # predicted: Form_Info
+  - action: action_restart

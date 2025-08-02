@@ -1,0 +1,62 @@
+[
+  {
+    "text": "ನಾನು ರೈತ",
+    "entities": [
+      {
+        "start": 5,
+        "end": 8,
+        "value": "ರೈತ",
+        "entity": "occupation"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "ನನ್ನ ವರ್ಗಪರಿಶಿಷ್ಟ ಜಾತಿ",
+    "entities": [
+      {
+        "start": 9,
+        "end": 22,
+        "value": "ಪರಿಶಿಷ್ಟ ಜಾತಿ",
+        "entity": "caste"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "ನನ್ನ ವರ್ಗಸಾಮಾನ್ಯ ವರ್ಗ",
+    "entities": [
+      {
+        "start": 9,
+        "end": 21,
+        "value": "ಸಾಮಾನ್ಯ ವರ್ಗ",
+        "entity": "caste"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "ನನ್ನ ವರ್ಗಒಬಿಸಿ",
+    "entities": [
+      {
+        "start": 9,
+        "end": 14,
+        "value": "ಒಬಿಸಿ",
+        "entity": "caste"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "ನನ್ನ ವರ್ಗಪರಿಶಿಷ್ಟ ಪಂಗಡ",
+    "entities": [
+      {
+        "start": 9,
+        "end": 22,
+        "value": "ಪರಿಶಿಷ್ಟ ಪಂಗಡ",
+        "entity": "caste"
+      }
+    ],
+    "predicted_entities": []
+  }
+]

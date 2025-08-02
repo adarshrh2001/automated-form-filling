@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d0" for="edge" attr.name="edge" attr.type="string"/>
+<graph edgedefault="directed"><node id="&gt;10"/>
+<node id="Pradhan Mantri Jan Dhan Yojana(PMJDY)"/>
+<node id="Sukanya Samriddhi Yojana"/>
+<node id="&gt;60"/>
+<node id="Senior Citizen Savings Scheme"/>
+<node id="&gt;18"/>
+<node id="Public Provident Fund account"/>
+<node id="&gt;18,&lt;50"/>
+<node id="National Pension Scheme"/>
+<node id="Gold Banking"/>
+<node id="Standup India Scheme"/>
+<node id="&gt;18,&lt;65"/>
+<node id="Pradhan Mantri Mudra Yojana"/>
+<node id="Deendayal Antyodaya Yojana"/>
+<node id="male female"/>
+<node id="Female"/>
+<edge source="&gt;10" target="Pradhan Mantri Jan Dhan Yojana(PMJDY)" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;10" target="Sukanya Samriddhi Yojana" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;60" target="Senior Citizen Savings Scheme" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18" target="Public Provident Fund account" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18" target="Gold Banking" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18" target="Standup India Scheme" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18" target="Deendayal Antyodaya Yojana" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18,&lt;50" target="National Pension Scheme" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="&gt;18,&lt;65" target="Pradhan Mantri Mudra Yojana" id="0">
+  <data key="d0">age eligibility</data>
+</edge>
+<edge source="male female" target="Pradhan Mantri Jan Dhan Yojana(PMJDY)" id="0"/>
+<edge source="male female" target="Senior Citizen Savings Scheme" id="0"/>
+<edge source="male female" target="Public Provident Fund account" id="0"/>
+<edge source="male female" target="National Pension Scheme" id="0"/>
+<edge source="male female" target="Gold Banking" id="0"/>
+<edge source="male female" target="Pradhan Mantri Mudra Yojana" id="0"/>
+<edge source="male female" target="Deendayal Antyodaya Yojana" id="0"/>
+<edge source="Female" target="Sukanya Samriddhi Yojana" id="0"/>
+<edge source="Female" target="Standup India Scheme" id="0"/>
+</graph></graphml>

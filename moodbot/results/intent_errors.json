@@ -1,0 +1,34 @@
+[
+  {
+    "text": "ಶುಭ ಅಪರಾಹ್ನ",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.4997338354587555
+    }
+  },
+  {
+    "text": "ಹೌದು",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "agree",
+      "confidence": 0.5949808955192566
+    }
+  },
+  {
+    "text": "ಸರಿ",
+    "intent": "agree",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.5974714159965515
+    }
+  },
+  {
+    "text": "ನಾನು ರೈತ",
+    "intent": "en_occupation",
+    "intent_prediction": {
+      "name": "en_caste",
+      "confidence": 0.4834144413471222
+    }
+  }
+]

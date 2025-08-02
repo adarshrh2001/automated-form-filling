@@ -1,0 +1,702 @@
+version: "2.0"
+
+stories:
+
+- story: happy path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+
+- story: sad path 1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: affirm
+  - action: utter_happy
+
+- story: sad path 2
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: deny
+  - action: utter_goodbye
+
+- story: User interrupts the form and doesn't want to continue
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - intent: stop
+  - action: utter_ask_continue
+  - intent: agree
+  - action: deactivate_loop
+  - active_loop: null
+#- story: interactive_story_1
+# steps:
+#  - intent: greet
+#  - action: utter_greet
+#  - intent: seek_scheme
+#  - action: Form_Info
+
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name:
+      - ಆದರ್ಶ
+      - ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '54'
+  - slot_was_set:
+    - age: '54'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - intent: en_occupation
+  - intent: en_occupation
+    entities:
+    - occupation: ಗಗನಯಾತ್ರಿ
+  - slot_was_set:
+    - occupation: ಗಗನಯಾತ್ರಿ
+  - action: Form_Info
+  - slot_was_set:
+    - occupation: ಗಗನಯಾತ್ರಿ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_2
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಹೆಣ್ಣು
+  - slot_was_set:
+    - gender: ಹೆಣ್ಣು
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಕಲಾವಿದ
+  - slot_was_set:
+    - occupation: ಕಲಾವಿದ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+#- story: interactive_story_2
+#  steps:
+#  - intent: greet
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: shankar
+  - slot_was_set:
+    - name: shankar
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: soldier
+  - slot_was_set:
+    - occupation: soldier
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_2
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: shubham
+  - slot_was_set:
+    - name: shubham
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '56'
+  - slot_was_set:
+    - age: '56'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: student
+  - slot_was_set:
+    - occupation: student
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: shrikanth
+  - slot_was_set:
+    - name: shrikanth
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - gender: male
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: farmer
+  - slot_was_set:
+    - occupation: farmer
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: maria
+  - slot_was_set:
+    - name: maria
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '60'
+  - slot_was_set:
+    - age: '60'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: female
+  - slot_was_set:
+    - gender: female
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: government employee
+  - slot_was_set:
+    - occupation: government employee
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '19'
+  - slot_was_set:
+    - age: '19'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಇಂಜಿನಿಯರ್
+  - slot_was_set:
+    - occupation: ಇಂಜಿನಿಯರ್
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ದಿಲೀಪ್
+  - slot_was_set:
+    - name: ದಿಲೀಪ್
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಹೆಣ್ಣು
+  - slot_was_set:
+    - gender: ಹೆಣ್ಣು
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಪರಿಶಿಷ್ಟ ಜಾತಿ
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಮಹೇಶ್
+  - slot_was_set:
+    - name: ಮಹೇಶ್
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಮಂಗಳಮುಖಿ
+  - slot_was_set:
+    - gender: ಮಂಗಳಮುಖಿ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಪರಿಶಿಷ್ಟ ಜಾತಿ
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ದಿಲೀಪ್
+  - slot_was_set:
+    - name: ದಿಲೀಪ್
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಪರಿಶಿಷ್ಟ ಜಾತಿ
+
+- story: interactive_story_2
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಶುಭಮ್
+  - slot_was_set:
+    - name: ಶುಭಮ್
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - occupation: ಕೃಷಿ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಒಬಿಸಿ
+
+- story: interactive_story_1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_2
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: reply_greet
+  - action: utter_help
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - intent: stop
+  - action: utter_ask_continue
+  - intent: agree
+  - action: deactivate_loop
+  - action: action_restart
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - age: '34'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - name: ಆದರ್ಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - age: '45'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - gender: ಪುರುಷ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - occupation: ರೈತ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - slot_was_set:
+    - caste: ಸಾಮಾನ್ಯ ವರ್ಗ
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_submit
+  - action: utter_ask_form_fill
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_1
+  steps:
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_1
+  steps:
+  - intent: fill_form
+  - action: Fill_Form
+  - action: action_restart
+
+- story: interactive_story_1
+  steps:
+  - intent: seek_scheme
+  - action: Form_Info
+  - active_loop: Form_Info
+  - slot_was_set:
+    - requested_slot: name
+  - slot_was_set:
+    - name: ಆದರಶ
+  - slot_was_set:
+    - name: ಆದರಶ
+  - slot_was_set:
+    - requested_slot: age
+  - slot_was_set:
+    - age: '23'
+  - slot_was_set:
+    - age: '23'
+  - slot_was_set:
+    - requested_slot: gender
+  - slot_was_set:
+    - gender: ಹಣಣ
+  - slot_was_set:
+    - gender: ಹಣಣ
+  - slot_was_set:
+    - requested_slot: occupation
+  - slot_was_set:
+    - occupation: ರತ
+  - slot_was_set:
+    - occupation: ರತ
+  - slot_was_set:
+    - requested_slot: caste
+  - slot_was_set:
+    - caste: ಒಬಸ

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.filters.api">
+    <module_version install_time="1651526566883" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="2413058821" name="config/Modules/org-gephi-filters-api.xml"/>
+        <file crc="2355848332" name="modules/org-gephi-filters-api.jar"/>
+    </module_version>
+</module>

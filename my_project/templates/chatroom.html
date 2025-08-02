@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="https://npm-scalableminds.s3.eu-central-1.amazonaws.com/@scalableminds/chatroom@master/dist/Chatroom.css" />
+    </head>
+    <body>
+        <div class="chat-container"></div>
+      
+        <script src="https://npm-scalableminds.s3.eu-central-1.amazonaws.com/@scalableminds/chatroom@master/dist/Chatroom.js"/></script>
+        <script type="text/javascript">
+          var chatroom = new window.Chatroom({
+            host: "http://localhost:5005",
+            title: "IBM ಚಾಟ್‌ಬಾಟ್",
+            container: document.querySelector(".chat-container"),
+            welcomeMessage: "ಹೇ ಅಲ್ಲಿ! ನಾನು ರಾಸಾದಿಂದ ನಡೆಸಲ್ಪಡುವ ಸ್ವಯಂಚಾಲಿತ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡುವ ಬೋಟ್ ಆಗಿದ್ದೇನೆ. ನೀವು 'ಹಾಯ್' ಎಂದು ಹೇಳುವ ಮೂಲಕ ಪ್ರಾರಂಭಿಸಬಹುದು",
+            speechRecognition:"kn-IN",//"kn-IN",
+            voiceLang: "kn-IN",
+          });
+          chatroom.openChat();
+        </script>
+    </body>
+</html>

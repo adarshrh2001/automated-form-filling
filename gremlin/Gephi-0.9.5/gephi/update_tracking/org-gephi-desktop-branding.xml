@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.desktop.branding">
+    <module_version install_time="1651526566663" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="3812734277" name="config/Modules/org-gephi-desktop-branding.xml"/>
+        <file crc="2722683505" name="core/locale/core_gephi.jar"/>
+        <file crc="4238322410" name="modules/ext/org.gephi.desktop-branding/com-google-code-gson/gson.jar"/>
+        <file crc="1001602180" name="modules/ext/org.gephi.desktop-branding/io-sentry/sentry.jar"/>
+        <file crc="4025506267" name="modules/locale/org-netbeans-core-windows_gephi.jar"/>
+        <file crc="1536607039" name="modules/locale/org-netbeans-core_gephi.jar"/>
+        <file crc="1012490467" name="modules/locale/org-netbeans-swing-plaf_gephi.jar"/>
+        <file crc="2795956724" name="modules/org-gephi-desktop-branding.jar"/>
+    </module_version>
+</module>

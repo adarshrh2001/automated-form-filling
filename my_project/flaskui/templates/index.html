@@ -1,0 +1,90 @@
+
+<html>
+<head>
+    <title>Dhvani voicebot</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='index.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div id="image">
+        <img src="..\static\chatbotlogo.jpg">
+    </div>
+    <div id="Chatbot">
+
+        <button id="submit"type = "submit" value = "Start Speaking" onclick = "recognition.start()"><i class="fa fa-microphone fa-3x" aria-hidden="true" ></i></button>
+        <div id="instruction">ಶುಭಾಶಯಗಳು! </div>
+
+    </div>
+ <script type="text/javascript" >
+
+    var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
+    var recognition = new SpeechRecognition();
+    recognition.lang="kn-IN";
+    recognition.onstart = function() {
+
+    document.getElementById("instruction").innerHTML="ನಾವು ಕೇಳುತ್ತಿದ್ದೇವೆ. ಮೈಕ್ರೊಫೋನ್‌ನಲ್ಲಿ ಮಾತನಾಡಲು ಪ್ರಯತ್ನಿಸಿ.";}
+
+    recognition.onspeechend = function() {
+    // when user is done speaking
+    document.getElementById("instruction").innerHTML="ಗುರುತಿಸುವಿಕೆ ಮಾಡಲಾಗಿದೆ.";
+
+    recognition.stop();}
+
+    var Content = '';
+    recognition.onresult = function(event) {
+
+var current = event.resultIndex;
+
+var transcript = event.results[current][0].transcript;
+
+  document.getElementById("instruction").innerHTML="";
+  Content += transcript;
+  var div = document.createElement('div');
+  document.getElementById("Chatbot").appendChild(div);
+  div.className="mesg";
+  div.innerHTML=transcript;
+
+  var xml = new XMLHttpRequest();
+  xml.open("POST","{{url_for('extract')}}",true);
+  xml.setRequestHeader=("Content-type","application/x-www-form-urlencoded");
+
+
+  xml.onload = function(){
+  var dataReply = this.responseText;/*JSON.parse()*/
+
+
+  var div = document.createElement('div');
+  document.getElementById("Chatbot").appendChild(div);
+  div.className="reply";
+  div.innerHTML=dataReply;
+
+  var msg = new SpeechSynthesisUtterance();
+  var voices = window.speechSynthesis.getVoices();
+  msg.voice = voices[0];
+  msg.volume = 1;
+  msg.rate = 0.5;
+  msg.pitch = 0.8;
+  msg.text = dataReply;
+  console.log(msg.text);
+  msg.lang = 'kn-IN';
+  console.log(msg);
+  speechSynthesis.speak(msg);
+
+
+      };
+  dataSend= JSON.stringify(transcript);
+  xml.send(dataSend);
+
+
+    }
+
+
+
+ </script>
+
+</body>
+
+
+
+
+</html>

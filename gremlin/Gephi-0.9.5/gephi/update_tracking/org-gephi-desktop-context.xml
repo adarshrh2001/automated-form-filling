@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.desktop.context">
+    <module_version install_time="1651526566639" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="847357476" name="config/Modules/org-gephi-desktop-context.xml"/>
+        <file crc="4090913043" name="modules/org-gephi-desktop-context.jar"/>
+    </module_version>
+</module>

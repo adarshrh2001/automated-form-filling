@@ -1,0 +1,49 @@
+S.NO,NAME OF THE SCHEME,MIN_AGE,MAX_AGE,GENDER,State,Profession,Caste,ADDITIONAL ELIGIBILITY
+1,Pradhan Mantri Jan Dhan Yojana(PMJDY),10,None,None,None,None,None,
+2,Sukanya Samriddhi Yojana,10,None,Female,None,None,None,
+3,Senior Citizen Savings Scheme,60,None,None,None,None,None,
+4,Public Provident Fund account,18,None,None,None,None,None,
+5,National Pension Scheme,18,50,None,None,None,None, 10 years of service
+6,National Pension Scheme,18,None,None,None,None,None,
+7,Standup India Scheme,18,None,Female,None,None,None,"Greenfield projects , Non individuals such as existing firms and businesses can apply but 51% of share holding must be held by SC/ ST and/or women enterpreneurs"
+8,Pradhan Mantri Mudra Yojana,18,65,None,None,None,None,
+9,Deendayal Antyodaya Yojana,18,None,None,None,None,None,Can be availed by non-who were part of Ajeevika Program
+10,Kisan Credit Card Scheme,18,None,None,None,Farmers,None,"Only for farmers, SHGs,tenant farmers"
+11,Prime Minister's Employment Generation Programme,18,None,None,None,None,None,"SHGs, charitable trusts,Production Co-operative societies"
+12,Pradhan Mantri Jeevan Jyoti Bima (life insurance),18,50,None,None,None,None,must be savings bank account holder
+13,Pradhan Mantri Suraksha Bima Yojana(accident insurance),18,None,None,None,None,None,must be savings bank account holder
+14,Atal Pension Yojana,18,None,None,None,None,None,must be bank account holder
+15,Pradhan Mantri Vaya Vandana Yojana (PMVVY),60,None,None,None,None,None,
+16,Mahatma Jyotiba Phule Jan Arogya Yojana (MJPJAY),18,None,None,None,None,None,
+17,Krishi Amdani Bima Yojana,18,None,None,None,Farmer,None,
+18,Soil Health Card Scheme,18,None,None,None,Farmer,None,
+19,Indira Gandhi National Widow pension scheme,40,59,Female,None,None,None,Widow
+20,Rani Laxmi Bai Pension scheme,18,None,Female,None,None,None,Widow
+21,Pradhan mantri Fasal Bima yojana,18,None,None,None,Farmer,None,
+22,Cent Kalyani Scheme (loan scheme),18,None,Female,None,None,None,
+23,BMB Shringaar Loan Scheme ,20,60,Female,None,None,None,
+24,BMB Annapurna Loan Scheme,20,60,Female,None,None,None,
+25,Synd Mahila Shakti (Loan Scheme),18,None,Female,None,None,None,
+26,Chief Minister’s Employment Generation Program (CMEGP),21,None,None,Karnataka,None,None,
+27,Chaitanya Scheme,18,55,None,Karnataka,None,Backward Classes,
+28,Dr. B R Ambedkar Development Corporation –ISB Samrudhi Scheme,None,60,None,Karnataka,None,None,
+29,Dr. B R Ambedkar Development Corporation –ISB Airavatha Scheme,None,60,None,Karnataka,None,None,
+30,Zero % / Two % Interest subsidy scheme ,15,None,None,Karnataka,Fishermen,None,
+31,Pashubhagya Scheme,18,None,None,Karnataka,Farmer,SC/ST/BPL/APL,
+32,Mahileyarigagi Pashu Sangopane,18,None,Female,Karnataka,None,None,widow
+33,Udyongini Scheme (I),18,55,Female,Karnataka,None,None,
+34,Udyongini Scheme (II),18,55,Transgender,Karnataka,None,None,
+35,DhanaShree Scheme,18,55,Female,Karnataka,None,None,HIV affected women
+36,Chetana Scheme,18,55,Female,Karnataka,sex workers,None,
+37,Aadhaar Self- Employment Scheme ,18,55,None,Karnataka,Unemployed Leather Artisans,None,divyang persons(with 40% disability)
+38,LIDKAR Self Employment Scheme,18,60,None,Karnataka,Unemployed Leather Artisans,"Samagar, Madar, Dhora, Mochi castes",
+39,DAIRY ENTREPRENEURHIP DEVELOPMENT SCHEME (DEDS),18,None,None,Karnataka,"Farmers, Entrepreneurs",None,"SHGs - NGOs - Companies –Dairy Societies –
+Milk Unions – Milk Federations-PRIs"
+40,Swayam Udyoga Scheme,18,None,None,Karnataka,None,toreligious communitites,
+41,Vriththi Protsaha Yojane,18,None,None,Karnataka,Small scale business,None,"for very small scale business s like fruits and vegetables, meat stall, Fish,
+tender coconut, sugarcane juice, cold drink business, dairy, Bakery,
+laundry, dry cleaning, AC/ refrigerator repair, motor rewinding works,
+vehicle wash services, puncture shop, gas welding, auto mechanic,
+carpentry, electric / electronic repair etc.
+"
+,,,,,,,, 

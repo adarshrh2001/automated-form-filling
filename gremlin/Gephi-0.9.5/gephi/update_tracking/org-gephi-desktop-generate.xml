@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><module codename="org.gephi.desktop.generate">
+    <module_version install_time="1651526566908" last="true" origin="installer" specification_version="0.9.5">
+        <file crc="54718609" name="config/Modules/org-gephi-desktop-generate.xml"/>
+        <file crc="3868980485" name="modules/org-gephi-desktop-generate.jar"/>
+    </module_version>
+</module>
